@@ -514,6 +514,19 @@
       }
       function tick() {
         if (phase !== "open") return;
+        /* Questions only count down once the live is actually on
+           (liveSeen, set by any live event). Until then the first
+           question waits with a full timer instead of cycling away
+           before any viewer can answer. markLive() resets the
+           deadline when the live starts. */
+        if (!liveSeen) {
+          timerBar.style.width = "100%";
+          timerBar.className = "";
+          qhint.innerHTML = serverEnded
+            ? "Live ပြီးဆုံးသွားပါပြီ"
+            : "Live စတာနဲ့ မေးခွန်း အချိန် စတင်ပါမယ်";
+          return;
+        }
         var left = deadline - Date.now();
         if (left <= 0) { revealAnswer("timeout", null); return; }
         timerBar.style.width = (left / QUESTION_MS * 100) + "%";
@@ -719,6 +732,35 @@
       /* ---------------- connection ---------------- */
       var ws = null, currentRoom = "", manualClose = false, serverEnded = false;
       var reconnectTimer = null;
+      /* Latched proof that the room is live. In a real live the
+         connector may never send status:"connected" — only events
+         (viewers count, join, chat, gift, like, follow, share)
+         arrive — and waiting/disconnected status frames can flap in
+         afterwards. Once any live event (or a connected status) has
+         been seen, the status stays on Live through those flaps;
+         only a genuine room-ended or the host disconnecting clears
+         the latch. */
+      var liveSeen = false;
+      var LIVE_EVENT_TYPES = {
+        viewers: 1, join: 1, chat: 1, gift: 1, like: 1, follow: 1,
+        share: 1, social: 1,
+        WebcastRoomUserSeqMessage: 1, roomUserSeq: 1, viewerCount: 1,
+        WebcastMemberMessage: 1, member: 1, memberJoin: 1,
+        WebcastChatMessage: 1, WebcastGiftMessage: 1,
+        WebcastLikeMessage: 1, WebcastSocialMessage: 1
+      };
+      function markLive() {
+        var first = !liveSeen;
+        liveSeen = true;
+        serverEnded = false;
+        setStatus("connected");
+        if (first && phase === "open") {
+          /* start the question clock from the moment the live is on */
+          deadline = Date.now() + QUESTION_MS;
+          if (!tickTimer) tickTimer = setInterval(tick, 200);
+          tick();
+        }
+      }
       var STATUS = {
         idle:        { cls: "",            text: "မချိတ်ရသေးပါ" },
         connecting:  { cls: "connecting",  text: "ချိတ်ဆက်နေပါတယ်…" },
@@ -741,22 +783,35 @@
       function handleSocketMessage(msg) {
         if (!msg || typeof msg !== "object") return;
         if (msg.type === "status") {
-          if (msg.state === "ended") { serverEnded = true; setStatus("ended"); }
-          else if (msg.state === "connected") setStatus("connected");
+          if (msg.state === "ended") {
+            liveSeen = false; serverEnded = true; setStatus("ended");
+            if (phase === "open") tick();
+          }
+          else if (msg.state === "connected") { if (!manualClose) markLive(); }
+          else if (liveSeen) {
+            /* waiting/connecting/disconnected/error flap after live
+               events have already arrived — the room is live, so the
+               status must not fall back to "Live မစသေးပါ". */
+            setStatus("connected");
+            if (msg.state === "error" && msg.message) showErr(msg.message);
+          }
           else if (msg.state === "waiting") setStatus("waiting");
           else if (msg.state === "connecting") setStatus("connecting");
           else if (msg.state === "disconnected") setStatus("disconnected");
           else if (msg.state === "error") { setStatus("error"); if (msg.message) showErr(msg.message); }
           return;
         }
-        /* any live event proves the room is live, even without a
-           status:"connected" frame */
-        if (!manualClose && !serverEnded) setStatus("connected");
+        /* Any live event proves the room is live, even without a
+           status:"connected" frame — including a viewers-count
+           event on its own. This also revives the page if a new
+           live starts after an earlier one ended. */
+        if (!manualClose && LIVE_EVENT_TYPES[msg.type]) markLive();
         handleEvent(msg);
       }
       function openSocket() {
         if (ws) { try { ws.close(); } catch (e) {} ws = null; }
-        setStatus("connecting");
+        /* a reconnect flap must not drop a live room back to waiting */
+        setStatus(liveSeen ? "connected" : "connecting");
         var sock;
         try {
           sock = new WebSocket(SERVER + "?room=" + encodeURIComponent(currentRoom));
@@ -773,7 +828,10 @@
         };
         sock.onclose = function () {
           if (ws === sock) ws = null;
-          if (!manualClose && !serverEnded) { setStatus("retry"); scheduleReconnect(); }
+          if (!manualClose && !serverEnded) {
+            setStatus(liveSeen ? "connected" : "retry");
+            scheduleReconnect();
+          }
           else if (!manualClose && serverEnded) setStatus("ended");
         };
         sock.onerror = function () { try { sock.close(); } catch (e) {} };
@@ -793,6 +851,8 @@
         currentRoom = "@" + raw;
         manualClose = false;
         serverEnded = false;
+        liveSeen = false;
+        if (phase === "open") tick();
         if (reconnectTimer) { clearTimeout(reconnectTimer); reconnectTimer = null; }
         openSocket();
         startMusic();
@@ -801,6 +861,7 @@
       }
       function disconnect() {
         manualClose = true;
+        liveSeen = false;
         if (reconnectTimer) { clearTimeout(reconnectTimer); reconnectTimer = null; }
         if (ws) { try { ws.close(); } catch (e) {} ws = null; }
         setStatus("idle");
