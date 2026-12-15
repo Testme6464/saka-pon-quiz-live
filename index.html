@@ -180,7 +180,6 @@
       }
       .bubble .bwho { font-size: 12.5px; font-weight: 800; color: #cdbcf0; margin-bottom: 1px; }
       .bubble .bwhat { font-size: 18px; font-weight: 700; line-height: 1.45; word-break: break-word; }
-      .bubble .bmsg { font-size: 13.5px; font-weight: 800; color: #ffb020; margin-top: 3px; }
       .bubble .mark {
         position: absolute; top: -13px; right: -10px;
         width: 30px; height: 30px; border-radius: 50%;
@@ -189,8 +188,6 @@
       }
       .bubble.wrong { border-color: rgba(255,90,90,.75); }
       .bubble.wrong .mark { background: #e63b3b; box-shadow: 0 0 14px rgba(230,59,59,.8); }
-      .bubble.blocked { border-color: rgba(255,176,32,.85); }
-      .bubble.blocked .mark { background: #f59e0b; box-shadow: 0 0 14px rgba(245,158,11,.8); }
       .bubble.correct {
         border-color: #ffd873; background: rgba(74, 48, 4, .94);
         box-shadow: 0 0 34px rgba(245,196,81,.85), 0 8px 24px rgba(0,0,0,.5);
@@ -295,12 +292,6 @@
         box-shadow: 0 4px 16px rgba(240,185,60,.4);
       }
       .btn:active { transform: scale(.97); }
-      .seg { display: flex; gap: 0; margin-top: 10px; border: 1.5px solid rgba(255,255,255,.22); border-radius: 12px; overflow: hidden; }
-      .seg button {
-        flex: 1; background: transparent; border: none; color: #cdbcf0;
-        font-size: 15px; font-weight: 700; padding: 10px 6px; min-height: 46px;
-      }
-      .seg button.on { background: linear-gradient(180deg,#ffd873,#f0b93c); color: #3a2403; }
       .volRow { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
       .volRow label { font-size: 14px; color: #cdbcf0; flex: none; }
       .volRow input[type="range"] { flex: 1; min-height: 40px; accent-color: #f0b93c; }
@@ -361,13 +352,6 @@
           <button class="btn" id="resetBtn">အမှတ်များ ရှင်းရန်</button>
         </div>
 
-        <div class="sect">Follower စစ်ဆေးမှု</div>
-        <div class="seg" id="gateSeg">
-          <button id="gateStrict" class="on">တင်းကျပ်</button>
-          <button id="gateLenient">လျော့ရဲ</button>
-        </div>
-        <div class="note">Follower ဟုတ်/မဟုတ် မသိရတဲ့သူတွေအတွက် — တင်းကျပ် ဆိုရင် အတည်မယူပါ၊ လျော့ရဲ ဆိုရင် ဖြေခွင့်ပေးပါတယ်။ Follower လို့ သိပြီးသားသူတွေကတော့ အမြဲ ဖြေလို့ရပါတယ်။</div>
-
         <div class="sect">သီချင်း</div>
         <div class="row">
           <button class="btn" id="musicBtn">သီချင်း: ဖွင့်ထား</button>
@@ -379,14 +363,9 @@
 
         <div class="sect">စမ်းသပ်ရန် (Live မလိုပါ)</div>
         <div class="row">
-          <button class="btn" id="testCorrectBtn">✓ Follower အဖြေမှန်</button>
-          <button class="btn" id="testWrongBtn">✗ Follower အဖြေမှား</button>
+          <button class="btn" id="testCorrectBtn">✓ အဖြေမှန်</button>
+          <button class="btn" id="testWrongBtn">✗ အဖြေမှား</button>
         </div>
-        <div class="row">
-          <button class="btn" id="testNonBtn">Follow မလုပ်သူ အဖြေ</button>
-          <button class="btn" id="testUnknownBtn">အခြေအနေမသိသူ အဖြေ</button>
-        </div>
-        <div class="note">အခြေအနေမသိသူ စမ်းသပ်မှုက အဖြေမှန်ကို ဖြေပါတယ် — တင်းကျပ် mode မှာ ပိတ်ခံရပြီး၊ လျော့ရဲ mode မှာ အမှတ်ရပါမယ်။</div>
 
         <div class="row">
           <button class="btn gold" id="closePanelBtn">ပိတ်ရန်</button>
@@ -401,7 +380,7 @@
       "use strict";
       var PROVERBS = ["ကလေးရှက်တော့ငို၊ လူကြီးရှက်တော့ရယ်", "ကုသိုလ်လည်းရ၊ ဝမ်းလည်းဝ", "ကံထမ်းလာတာမမြင်ရ၊ လှံထမ်းလာတာသာမြင်ရ", "ကံယုံ၍ ဆူးပုံမနင်းရာ", "ကိုယ်ထင် ခုတင်ရွှေနန်း", "ကိုယ့်ပေါင် ကိုယ်လှန်ထောင်း", "ကြာကြာဝါးမည့်သွား အရိုးကြည့်ရှောင်", "ကြာကြာဝါးမှ ခါးမှန်းသိ", "ကြီးသူကို ရိုသေ၊ ရွယ်တူကို လေးစား၊ ငယ်သူကို သနား", "ကြိုးစားက ဘုရားဖြစ်", "ကြက်ကန်း ဆန်အိုးတိုး", "ကျွဲပါးစောင်းတီး", "ကျွန်းကိုင်းမှီ၊ ကိုင်းကျွန်းမှီ", "ခလုတ်ထိမှ အမိတ", "ချစ်စကိုရှည်စေ၊ မုန်းစကိုတိုစေ", "ခြောက်တိုင်းလည်း မကြောက်နှင့်၊ မြှောက်တိုင်းလည်း မမြောက်နှင့်", "ချွေတာစုဆောင်း သူဌေးလောင်း", "ငါးကြင်းဆီနှင့် ငါးကြင်းကြော်", "ငါးခုံးမတစ်ကောင်ကြောင့် တစ်လှေလုံးပုပ်", "ငါးစိမ်းမြင် ငါးကင်ပစ်", "ဆရာမပြ နည်းမကျ", "ဆင်ပိန် ကျွဲလောက်", "ဆင်ဖိုးထက် ချွန်းဖိုးကြီး", "တစ်ခါသေဖူး ပျဉ်ဖိုးနားလည်", "တစ်ချက်ခုတ် နှစ်ချက်ပြတ်", "တစ်ဆိတ် တစ်အိတ်လုပ်", "တစ်ရွာမပြောင်း သူကောင်းမဖြစ်", "တစ်လုတ်စားဖူး သူ့ကျေးဇူး", "တိတ်တိတ်နေ ထောင်တန်", "တန်ဆေး လွန်ဘေး", "တိမ်မယောင်နှင့် နက်၊ လွယ်မယောင်နှင့် ခက်", "ထန်းသီးကြွေခိုက် ကျီးနင်းခိုက်", "ဒူးလောက်တင်မှ ရင်လောက်ကျ", "နီးလျက်နှင့် ဝေး", "နွားကွဲ ကျားကိုက်", "ပညာလို အိုသည်မရှိ", "ပညာ သမာ အာဘာ နတ္ထိ", "ပါးစပ်က ဘုရားဘုရား၊ လက်က ကားရားကားရား", "ပေါက်တဲ့နဖူး မထူး", "ပျော်ပျော်နေ သေခဲ", "ပျော်ရာမှာ မနေရ၊ တော်ရာမှာ နေရ", "ပျောက်သောသူ ရှာလျှင်တွေ့၊ သေသောသူ ကြာလျှင်မေ့", "ပြင်လွန်း ဖင်ချွန်း", "ပွဲပြီး မီးသေ", "ဖောင်စီးရင်း ရေငတ်", "ဖွတ်မရ ဓားမဆုံး", "ဘုရားပြီး ငြမ်းဖျက်", "ဘယ်သူမပြု မိမိမှု", "မစားရသည့်အမဲ သဲနှင့်ပက်", "မပြည့်သည့်အိုး ဘောင်ဘင်ခတ်", "မမြင်ဖူး မူးမြစ်ထင်", "မမှားသော ရှေ့နေ၊ မသေသော ဆေးသမား", "မရှိတာထက် မသိတာ ခက်", "မရှိတောင့်တ၊ ရှိကြောင့်ကြ", "မသိလျှင်မေး၊ မစင်လျှင်ဆေး", "မသိသူ ကျော်သွား၊ သိသူ ဖော်စား", "မီးခဲပြာဖုံး", "မီးလောင်ရာ လေပင့်", "မိုးရွာတုန်း ရေခံ", "မိုးလွန်မှ ထွန်ချ", "မင်းမှာသစ္စာ၊ လူမှာကတိ", "မျက်ကန်း တစ္ဆေမကြောက်", "မြွေမသေ တုတ်မကျိုး", "ယုန်ထောင် ကြောင်မိ", "ရလေလိုလေ အိုတစ္ဆေ", "ရောင့်ရဲတင်းတိမ် လူ့စည်းစိမ်", "လူပျင်းလုံ့လ တစ်ခဏ", "လူမိုက်နှင့်ငွေ အတူမနေ", "လိုလျှင်ကြံဆ နည်းလမ်းရ", "လှေနံ ဓားထစ်", "လှေပြေးတုန်း တက်ကျိုး", "လှိုင်းကြီး လှေအောက်", "ဝမရှိဘဲ ဝိလုပ်", "သတိမမူ ဂူမမြင်၊ သတိမူက မြူကိုမြင်", "သူခိုးပြေးမှ ထိုးကွင်းထ", "သဲထဲရေသွန်", "သန်းခေါင်ထက် ညဉ့်မနက်", "သွားဖန်များ ခရီးရောက်", "အစကောင်းမှ အနှောင်းသေချာ", "အစားမတော် တစ်လုတ်၊ အသွားမတော် တစ်လှမ်း", "အနာမသိ ဆေးမရှိ", "အပွေးမြင် အပင်သိ၊ အသွေးမြင် အသွင်သိ", "အလိုကြီးက အရနည်း", "အားမတန် မာန်လျှော့", "ဥတုရာသီ တောကိုမှီ", "အူမတောင့်မှ သီလစောင့်", "အိုးက မပူ စလောင်းက ပူ", "ဥစ္စာဟူသည် မျက်လှည့်မျိုး၊ ပညာဟူသည် မြတ်ရွှေအိုး", "အိတ်ပေါက်နှင့် ဖားကောက်", "အိပ်ချင်ယောင်ဆောင်သူ အနှိုးရခက်", "အိမ်နောက်ဖေး ဈေးဆိုင်တည်", "အိမ်သာလို့ ဧည့်လာ", "ကုသိုလ်တစ်ပဲ ငရဲတစ်ပိဿာ", "ကိုယ်ကကျူး ကိုယ့်ဒူးမှမယုံရ", "ကမ္ဘာမီးလောင် သားကောင်ချနင်း", "ကိုယ်နှင့်နှိုင်း မရိုင်း", "ချက်ဆို နားခွက်က မီးတောက်", "ဆူးပေါ်ဖက်ကျ ဖက်ပေါက်၊ ဖက်ပေါ်ဆူးကျ ဖက်ပေါက်", "တောမီးလောင် တောကြောင်လက်ခမောင်းခတ်", "ထမင်းအသက် ခုနှစ်ရက်၊ ရေအသက် တစ်မနက်", "က ချင်လျက် လက်ကျိုး", "ကတွတ်ပေါက် ဗျိုင်းစောင့်", "ကလိမ်စေ့ ငြမ်းဆင်", "ကုသိုလ်ဖန် ဗိမာန်အသင့်", "ကျားကြောက်လို့ ရှင်ကြီးကိုး၊ ရှင်ကြီးကျားထက်ဆိုး", "ကျားရှေ့ မှောက်လျက်လဲ", "ကြောင်မရှိ ကြွက်ထ", "ကြောင်သူတော် ကြွက်သူခိုး", "ကြောင်လက်သည်းဝှက်", "ကောက်ရိုးမီး", "ကိုယ့်အတတ် ကိုယ်စူး", "ကိုယ့်မျက်ချေး ကိုယ်မမြင်", "ကိုယ့်လှေ ကိုယ်ထိုး ပဲခူးရောက်ရောက်", "ကိုယ့်ဂုဏ် ကိုယ်ဖော် မသူတော်", "ကံဆိုးမ သွားရာ မိုးလိုက်လို့ရွာ", "ကံမရှိ ဉာဏ်ရှိတိုင်းမွဲ", "ကံသာအမိ ကံသာအဖ", "ကိစ္စများမြောင် လူတို့ဘောင်", "ကျီးလန့်စာစား", "ကျီးအာသီးပမာ", "ကျွဲကူးရေပါ", "ကြက်မတွန်လို့ မိုးမလင်း", "ကြက်ဥအစရှာမရ", "ကြမ်းကျွံနှုတ်ရ စကားကျွံနှုတ်မရ", "ကြိုးပြတ်တဲ့စွန်", "ကြိုးရှည်ရှည်နဲ့ လှန်ထား", "ကျောက်ခဲရေပေါ်", "ကြက်တူရွေးက တော်တော် မယ်ဘော်က ကဲကဲ", "ကိုင်းကြီးကြီး ငှက်ကြီးကြီးနား", "ကုလားဖန်ထိုး", "ကုန်းကောက်စရာမရှိ", "ကာလ ဒေသ ပုဂ္ဂလ", "ခေါင်းတစ်ရာသားစား", "ခါချဉ်ကောင် မာန်ကြီးလို့ တောင်ကြီးဖြိုမည့်ကြံ ခါးကမသန်", "ခုတ်ရာတစ်ခြား ရှရာတစ်ခြား", "ခုတ်မယ့်ဓား သွေးထား", "ခွေးဟောင်တိုင်း ထမကြည့်နဲ့", "ခွေးမြီးကောက် ကျည်တောက်စွပ်", "ငွေရှိမှ လူရာဝင်", "ငွေက စကားပြောတယ်", "ငွေမရှိ မျက်နှာငယ်", "ငါးမရ ရေချိုးပြန်", "ငါးကြီးရာ ငါးစာချ", "ငှက်မသိက ဆက်ရက်ကို ချိုးထင်၊ အချက်မသိက သမက်ကို သူခိုးထင်", "ဂျပိုးကို လိပ်ဖြစ်အောင် ပြော", "ဂတုံးပေါ် ထိပ်ကွက်", "ငါးဖယ်ပြောင်းပြန်", "ငါးပုပ်ကို ငါးကောင်းနဲ့ ရော", "စကားနောက် တရားပါ", "စကားတစ်ခွန်း ဈေးတစ်သိန်း", "စကားပြော ဆင်ခြင်ရာ", "စကားများရင် အမှားများ", "စာမတတ် ပေမတတ်", "စာသင်ရင် ဆရာလို", "စိတ်ကောင်းရှိမှ လူကောင်း", "စိတ်ရှည်ရင် အလုပ်ပြီး", "စိတ်တိုရင် အမှားများ", "စပါးတစ်စေ့ တစ်ပြည်", "စည်းကမ်းရှိမှ တိုးတက်", "စည်းလုံးရင် အင်အားရှိ", "ဆန်တစ်အိတ် ဆီတစ်ပုံး", "ဆေးကောင်းရင် ရောဂါပျောက်", "ဆေးမီးတိုနဲ့ ကုမရ", "ဆိတ်ဆိတ်နေ ထောင်တန်", "ဆိုးသူကို ရှောင် ကောင်းသူကို ပေါင်း", "ဇွဲရှိမှ အောင်မြင်", "ဇာတ်တူမှ ပေါင်းရ", "ညာလက်က ပေးတာ ဘယ်လက်မသိစေနဲ့", "ညီညွတ်ရင် ပြည်သာယာ", "တက်လမ်းရှိမှ တက်ရ", "တတ်သိမှ လုပ်ရ", "တရားရှိမှ လူရိုသေ", "တစ်နေ့တစ်လံ ပုဂံဘယ်မရွေ့", "တစ်ယောက်ကောင်း တစ်သောင်းဗိုလ်ခြေ", "တစ်လက်တည်း လက်ခုပ်တီးမရ", "တစ်သက်လုံး သင်ယူရ", "တံငါသည်နဲ့ ငါး", "တောင်သူလယ်သမား တိုင်းပြည်အစား", "တောထဲမှာ ဆင်သေ", "တောမီးလောင်ရင် တောကြောင်ပျော်", "တော်သလင်းနေ ပုစွန်သေ", "တံတားကျိုးမှ ရေနက်မှန်းသိ", "တံခါးပိတ်ပြီး အိပ်ရ", "တည်ငြိမ်မှ အောင်မြင်", "ထမင်းစားရင် ဟင်းလို", "ထမင်းအိုးတည်ရင် ရေလို", "ထန်းပင်မြင့်လေ လေတိုက်လေ", "ထိုးကွင်းထိုးရင် နာတယ်", "ဒီအကွေ့ ဒီတက်နဲ့လှော်၊ ဟိုအကွေ့ ဟိုတက်နဲ့လှော်", "ဒီယုန်မြင်လို့ ဒီချုံထွင်", "ဒုက္ခရောက်မှ မိတ်ဆွေသိ", "ဒေါသကြီးရင် အမှားများ", "နွားတစ်ကောင် ရုန်းရင် လှည်းရွေ့", "နွားရှေ့ ထွန်ကျူး", "နွားမသိ ထွန်မသိ", "နံရံမှာ နားရှိတယ်", "နီးစပ်ရာ ကောင်းရာ", "နေဝင်ရင် လထွက်", "နေပူထဲမှာ ရေငတ်", "နားထောင်ရင် သိရ", "ပညာရှိမှ လူရာဝင်", "ပညာသင်ရင် ဆင်းရဲမကြောက်", "ပညာတတ်ရင် အလုပ်ရ", "ပတ်ဝန်းကျင်ကောင်း လူကောင်း", "ပါးစပ်ပါ ရွာရောက်", "ပိတောက်ပန်း ပွင့်ချိန်တန်", "ပူပင်သောက ကင်းမှ ချမ်းသာ", "ပေတစ်သီး ကျီးတစ်သား", "ပေပင်အောက်မှာ ပေသီးကြွေ", "ပိုက်ဆံရှိမှ ဈေးဝယ်ရ", "ပုရွက်ဆိတ်ကောင် တောင်ဖြိုမယ်", "ပျားတစ်စက်ကြောင့် ပြည်ပျက်", "ပျားကိုပုံပြု ချကိုတု", "ပျော်ရွှင်မှုက ဆေးတစ်ခွက်", "ပြဿနာရှိရင် အဖြေရှိ", "ပွဲလမ်းသဘင် လူစည်ကား", "ဖားတစ်ကောင် ရေတွင်းထဲ", "ဖားပြုတ်ကို ခဲမှန်", "ဖောင်ဖျက်ပြီး တိုက်ရ", "ဖတ်ရင်းနဲ့ သိလာ", "ဖူးစာပါရင် ဆုံရ", "ဗဟုသုတရှိမှ စကားပြောရ", "ဗိုက်ဆာရင် ထမင်းရှာ", "ဘုရားတည်ရင် ကုသိုလ်ရ", "ဘေးကင်းမှ ချမ်းသာ", "ဘဝဆိုတာ ရုန်းကန်ရ", "ဘယ်အရာမှ အလကားမရ", "မကောင်းမှုရှောင် ကောင်းမှုဆောင်", "မကောင်းသူနဲ့ ပေါင်းရင် မကောင်းဖြစ်", "မစားဘဲ နေမရ", "မသိရင် မေးရ", "မသိဘဲ လုပ်ရင် မှားတတ်", "မနက်ဖြန်အတွက် ဒီနေ့ပြင်", "မနာလိုရင် ကိုယ်ပဲပူ", "မမေ့မလျော့ သတိထား", "မရှိမဖြစ်က ကျန်းမာရေး", "မလောဘဲ လုပ်ရ", "မဝံ့မရဲ လုပ်ရင် မပြီး", "မာနကြီးရင် ကျရှုံး", "မိဘကျေးဇူး ဆပ်မကုန်", "မိတ်ဆွေကောင်း ရွှေထက်ရှား", "မိတ်ဆွေစစ် ဒုက္ခမှာသိ", "မိုးကောင်းရင် စပါးကောင်း", "မိုးရွာရင် ရေကြီး", "မိုးလင်းရင် အလုပ်စ", "မျက်စိနဲ့ မြင်မှ ယုံ", "မျက်နှာငယ်ရင် လူမလေး", "မြစ်ရေကြီးရင် ကမ်းပြို", "မြွေပွေးကိုက်ရင် ဆေးမရှိ", "မြေကြီးက ရွှေထွက်", "ယုံကြည်မှုရှိမှ မိတ်ဆွေဖြစ်", "ယုန်နဲ့လိပ် ပြိုင်ပွဲ", "ယဉ်ကျေးမှ လူရိုသေ", "ရက်ရောမှ လူချစ်ခင်", "ရည်မှန်းချက်ရှိမှ အောင်မြင်", "ရင်းနှီးမှ အမြတ်ရ", "ရွှေရှိမှ လူရာဝင်", "ရွှေအိုးမြှုပ်ထားသလို", "ရိုးသားမှ လူယုံ", "ရောဂါပျောက်မှ ချမ်းသာ", "ရေကြီးရင် ငါးများ", "ရေနက်ရင် ငါးကြီး", "ရေစီးကြောင်းအတိုင်း လိုက်", "ရေတစ်စက် ကျောက်တုံးပျက်", "ရေမရှိရင် အသက်မရှင်", "လူတော်မှ လူရာဝင်", "လူကောင်းမှ မိတ်ဆွေများ", "လူမိုက်ကို ရှောင်", "လူပျင်းရင် ဆင်းရဲ", "လူလိမ်ကို မယုံနဲ့", "လက်တွေ့လုပ်မှ သိရ", "လက်ရာကောင်းမှ ဈေးကောင်း", "လမ်းမှန်ရင် ခရီးရောက်", "လမ်းပျောက်ရင် မေးရ", "လောဘကြီးရင် ဆုံးရှုံး", "လေတိုက်ရင် သစ်ရွက်ကြွေ", "လေယာဉ်ပျံရင် ကောင်းကင်ရောက်", "လှေစီးရင် လှိုင်းမကြောက်", "လှိုင်းပုတ်ရင် ကမ်းပြို", "ဝမ်းနည်းရင် မျက်ရည်ကျ", "ဝမ်းသာရင် ရယ်မော", "ဝီရိယရှိမှ အောင်မြင်", "သစ္စာရှိမှ လူယုံ", "သတိရှိမှ ဘေးကင်း", "သနားကြင်နာမှ လူကောင်း", "သဘာဝတရား မျှတတယ်", "သမိုင်းကို သင်ယူရ", "သူတစ်ပါးကို ကူညီရင် ကုသိုလ်ရ", "သူခိုးကို ဖမ်းမှ ခိုးမှုရပ်", "သူငယ်ချင်းကောင်း ရွှေထက်ရှား", "သေတစ်နေ့ မွေးတစ်နေ့", "သစ်ပင်စိုက်ရင် အရိပ်ရ", "သစ်သီးမှည့်မှ ချိုတယ်", "သိပ္ပံပညာ တိုးတက်မှု", "သီလရှိမှ လူရိုသေ", "သွေးသားရင်းချာ ကူညီရ", "ဟင်းကောင်းရင် ထမင်းမြိန်", "ဟန်ဆောင်ရင် လူမယုံ", "အောင်မြင်မှုက ကြိုးစားမှုရဲ့ ရလဒ်", "အားကိုးရာမရှိရင် ကိုယ့်အားကိုယ်ကိုး", "အရင်းစစ်တော့ အမြစ်မြေက", "အသီးတစ်ရာ အညှာတစ်ခု", "အမှိုက်ကစ ပြဿာဒ်မီးလောင်", "အမေးကျွဲကျောင်း အဖြေဘုရားလောင်း", "အနှစ်တစ်ရာ မနေရသော်လည်း အမှုတစ်ရာ ကြုံရ", "သက်ကြီးစကား သက်ငယ်ကြား", "ရေနိမ့်ရာစီး မီးမြင့်ရာလောင်", "လူပြောမသန် လူသန်မပြော", "မေးပါများ စကားရ၊ သွားပါများ ခရီးရောက်", "ဆပ်ပြာကောင်းလို့ ခေါင်းပေါင်းဖြူ"];
       var SERVER = "wss://tiktok-live-connector-xzp6.onrender.com/ws";
-      var QUESTION_MS = 75000;
+      var QUESTION_MS = 20000;
       var POINTS = 10;
 
       function $(id) { return document.getElementById(id); }
@@ -473,8 +452,6 @@
       var deadline = 0, tickTimer = null, revealTimer = null;
       var scores = {};       /* key -> {name, points, reachedAt} */
       var latestScorer = null;
-      var knownFollowers = {}; /* userId (and name) -> true, whole session */
-      var gateMode = "strict"; /* strict | lenient, for unknown status only */
 
       function refillBag() {
         bag = PROVERBS.map(function (_, i) { return i; });
@@ -530,7 +507,7 @@
         var left = deadline - Date.now();
         if (left <= 0) { revealAnswer("timeout", null); return; }
         timerBar.style.width = (left / QUESTION_MS * 100) + "%";
-        timerBar.className = left < 10000 ? "low" : "";
+        timerBar.className = left < 5000 ? "low" : "";
         qhint.innerHTML = "ကျန်တဲ့အပိုင်းကို comment မှာ ဖြေပါ • <b>" +
           toMy(Math.ceil(left / 1000)) + "</b> စက္ကန့် ကျန်ပါတယ်";
       }
@@ -581,16 +558,15 @@
       }
 
       /* ---------------- floating bubbles & celebration ---------------- */
-      function spawnBubble(kind, name, text, msg) {
+      function spawnBubble(kind, name, text) {
         while (bubblesEl.children.length >= 14) bubblesEl.removeChild(bubblesEl.firstChild);
         var b = document.createElement("div");
         b.className = "bubble " + kind;
-        var mark = kind === "correct" ? "✓" : kind === "wrong" ? "✗" : kind === "blocked" ? "!" : "";
+        var mark = kind === "correct" ? "✓" : kind === "wrong" ? "✗" : "";
         b.innerHTML =
           (mark ? '<span class="mark">' + mark + "</span>" : "") +
           '<div class="bwho">' + esc(name) + "</div>" +
-          '<div class="bwhat">' + esc(text) + "</div>" +
-          (msg ? '<div class="bmsg">' + esc(msg) + "</div>" : "");
+          '<div class="bwhat">' + esc(text) + "</div>";
         b.style.left = (4 + Math.random() * 42) + "%";
         var rise = Math.round(stage.clientHeight * (kind === "correct" ? 0.46 : 0.58));
         b.style.setProperty("--rise", "-" + rise + "px");
@@ -619,54 +595,13 @@
         duckMusic();
       }
 
-      /* ---------------- follower gate ----------------
-         raw status: true = follows host, false = does not,
-         null = event carried no follow info. */
-      function rememberFollower(userId, name) {
-        if (userId) knownFollowers[String(userId)] = true;
-        if (name) knownFollowers["name:" + String(name).toLowerCase()] = true;
-      }
-      function isKnownFollower(userId, name) {
-        return !!((userId && knownFollowers[String(userId)]) ||
-                  (name && knownFollowers["name:" + String(name).toLowerCase()]));
-      }
-      /* returns "follower" | "blocked" */
-      function resolveGate(userId, name, rawStatus) {
-        if (rawStatus === true) { rememberFollower(userId, name); return "follower"; }
-        if (rawStatus === false) return "blocked";
-        if (isKnownFollower(userId, name)) return "follower";
-        return gateMode === "lenient" ? "follower" : "blocked";
-      }
-      function extractFollowStatus(msg, uObj) {
-        var objs = [msg, uObj, msg && msg.followInfo, uObj && uObj.followInfo,
-                    msg && msg.userInfo, msg && msg.data];
-        var i, o, v;
-        for (i = 0; i < objs.length; i++) {
-          o = objs[i];
-          if (!o || typeof o !== "object") continue;
-          v = o.isFollower;
-          if (v === true || v === "true") return true;
-          if (v === false || v === "false") return false;
-        }
-        for (i = 0; i < objs.length; i++) {
-          o = objs[i];
-          if (!o || typeof o !== "object") continue;
-          if (Number(o.followRole) > 0 || Number(o.followStatus) > 0 ||
-              Number(o.follow_status) > 0 || o.isFollowing === true) return true;
-        }
-        return null;
-      }
-
       /* ---------------- answering ---------------- */
-      function handleAnswer(userId, name, text, rawStatus) {
+      /* Every viewer's answer counts, follower or not. */
+      function handleAnswer(userId, name, text) {
         text = String(text == null ? "" : text).trim();
         if (!text || !current) return;
         name = String(name || userId || "Viewer");
         var key = String(userId || name);
-        if (resolveGate(userId, name, rawStatus) === "blocked") {
-          spawnBubble("blocked", name, text, "Follow လုပ်မှ ဖြေလို့ရပါမယ်");
-          return;
-        }
         if (phase !== "open") { spawnBubble("neutral", name, text); return; }
         if (isCorrectAnswer(text, current)) {
           spawnBubble("correct", name, text);
@@ -694,9 +629,6 @@
           msg = {};
           for (var dk in rawMsg.data) msg[dk] = rawMsg.data[dk];
           msg.type = rawMsg.type;
-          if (msg.isFollower == null && rawMsg.isFollower != null) msg.isFollower = rawMsg.isFollower;
-          if (msg.followRole == null && rawMsg.followRole != null) msg.followRole = rawMsg.followRole;
-          if (msg.followStatus == null && rawMsg.followStatus != null) msg.followStatus = rawMsg.followStatus;
         }
         var type = EVENT_TYPE_ALIASES[msg.type] || msg.type;
         if (type === "social" || type === "WebcastSocialMessage") {
@@ -709,16 +641,11 @@
           : String(typeof msg.user === "string" ? msg.user
             : (msg.uniqueId || msg.displayId || msg.userId || msg.username || ""));
         var name = String(msg.nickname || msg.nickName || (uObj && (uObj.nickname || uObj.nickName)) || msg.name || userId || "");
-        var rawStatus = extractFollowStatus(msg, uObj);
-        if (rawStatus === true) rememberFollower(userId, name);
-
         if (type === "chat") {
           handleAnswer(userId, name,
-            msg.comment != null ? msg.comment : (msg.text != null ? msg.text : msg.content),
-            rawStatus);
+            msg.comment != null ? msg.comment : (msg.text != null ? msg.text : msg.content));
         } else if (type === "follow") {
-          rememberFollower(userId, name);
-          if (name) spawnBubble("follow", name, "Follow လုပ်ပါတယ် — အခု ဖြေလို့ရပါပြီ");
+          if (name) spawnBubble("follow", name, "Follow လုပ်ပါတယ်");
         } else if (type === "viewers") {
           var vc = Number(msg.viewerCount != null ? msg.viewerCount
             : (msg.totalUserCount != null ? msg.totalUserCount : msg.count));
@@ -981,13 +908,6 @@
       $("resetBtn").addEventListener("click", function () {
         scores = {}; latestScorer = null; renderBoard();
       });
-      function setGate(mode) {
-        gateMode = mode;
-        $("gateStrict").classList.toggle("on", mode === "strict");
-        $("gateLenient").classList.toggle("on", mode === "lenient");
-      }
-      $("gateStrict").addEventListener("click", function () { setGate("strict"); });
-      $("gateLenient").addEventListener("click", function () { setGate("lenient"); });
       $("musicBtn").addEventListener("click", function () {
         musicOn = !musicOn;
         applyMusic();
@@ -1000,11 +920,9 @@
 
       var TEST_NAMES = {
         correct: ["သီရိမေ", "အောင်လေး", "မေသဇင်", "ကျော်စိုး"],
-        wrong: ["မင်းခန့်", "စုမြတ်နိုး", "ထက်ဦး", "နန်းခမ်း"],
-        non: ["ဇင်ကိုလတ်", "အောင်မြတ်သူ", "သက်ထားစံ", "ရဲရင့်အောင်"],
-        unknown: ["ဖြိုးဝေလင်း", "အိမ့်ချစ်သူ", "နေလင်းထက်", "ဝတ်ရည်ဖူး"]
+        wrong: ["မင်းခန့်", "စုမြတ်နိုး", "ထက်ဦး", "နန်းခမ်း"]
       };
-      var testIdx = { correct: 0, wrong: 0, non: 0, unknown: 0 };
+      var testIdx = { correct: 0, wrong: 0 };
       var WRONG_POOL = ["ကံကောင်းမယ်", "အောင်မြင်မယ်", "ဖြစ်လာမယ်", "စောင့်ကြည့်ရမယ်", "မသိသေးဘူး"];
       function pickName(kind) {
         var names = TEST_NAMES[kind];
@@ -1019,7 +937,7 @@
         closePanel();
         ensureOpen(function () {
           var name = pickName("correct");
-          handleAnswer("test-follower-" + name, name, current.missing, true);
+          handleAnswer("test-" + name, name, current.missing);
         });
       });
       $("testWrongBtn").addEventListener("click", function () {
@@ -1029,26 +947,9 @@
           var text = WRONG_POOL[0];
           for (var i = 0; i < WRONG_POOL.length; i++)
             if (!isCorrectAnswer(WRONG_POOL[i], current)) { text = WRONG_POOL[i]; break; }
-          handleAnswer("test-follower-" + name, name, text, true);
+          handleAnswer("test-" + name, name, text);
         });
       });
-      $("testNonBtn").addEventListener("click", function () {
-        closePanel();
-        ensureOpen(function () {
-          var name = pickName("non");
-          handleAnswer("test-nonfollower-" + name, name, current.missing, false);
-        });
-      });
-      $("testUnknownBtn").addEventListener("click", function () {
-        closePanel();
-        ensureOpen(function () {
-          var n = testIdx.unknown;
-          var name = pickName("unknown");
-          /* fresh id every time, so the status stays genuinely unknown */
-          handleAnswer("test-unknown-" + n + "-" + Date.now(), name, current.missing, null);
-        });
-      });
-
       /* ---------------- go ---------------- */
       applyMusic();
       renderBoard();
